@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>CID — Gestão Completa</title>
+<title>AgênciaOS — Gestão Completa</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
@@ -32,11 +32,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);}
 <script type="text/babel">
 const {useState,useMemo}=React;
 const USERS=[
-  {id:1,name:"Ana Lima",avatar:"AL",color:"#6366f1",role:"Gerente de Conta"},
-  {id:2,name:"Bruno Souza",avatar:"BS",color:"#ec4899",role:"Designer"},
-  {id:3,name:"Carol Dias",avatar:"CD",color:"#22c55e",role:"Mídia"},
-  {id:4,name:"Diego Mota",avatar:"DM",color:"#f59e0b",role:"Dev"},
+  {id:1,name:"Ana Lima",avatar:"AL",color:"#6366f1",role:"Gerente de Conta",dept:"Comercial",email:"ana@agencia.com",phone:"(11)99001-1111",bio:"Especialista em relacionamento com clientes premium e estratégia de marketing digital.",skills:["CRM","Negociação","Estratégia","Account"],joined:"2022-03-15",online:true},
+  {id:2,name:"Bruno Souza",avatar:"BS",color:"#ec4899",role:"Designer Sênior",dept:"Criação",email:"bruno@agencia.com",phone:"(11)99002-2222",bio:"Designer com foco em branding, identidade visual e motion design para marcas.",skills:["Figma","Branding","Motion","UI/UX"],joined:"2021-06-01",online:true},
+  {id:3,name:"Carol Dias",avatar:"CD",color:"#22c55e",role:"Especialista de Mídia",dept:"Performance",email:"carol@agencia.com",phone:"(11)99003-3333",bio:"Gestão de campanhas pagas com foco em ROAS e eficiência de custo.",skills:["Meta Ads","Google Ads","Analytics","Tag Manager"],joined:"2023-01-10",online:false},
+  {id:4,name:"Diego Mota",avatar:"DM",color:"#f59e0b",role:"Dev Full Stack",dept:"Tecnologia",email:"diego@agencia.com",phone:"(11)99004-4444",bio:"Desenvolvimento web, automações e integrações para projetos da agência.",skills:["React","Node.js","WordPress","SEO Técnico"],joined:"2022-08-20",online:true},
+  {id:5,name:"Elisa Ramos",avatar:"ER",color:"#06b6d4",role:"Redatora",dept:"Criação",email:"elisa@agencia.com",phone:"(11)99005-5555",bio:"Copywriting e conteúdo estratégico para redes sociais e campanhas.",skills:["Copywriting","SEO","Social Media","Email Mkt"],joined:"2023-05-05",online:false},
 ];
+const ME=USERS[0];
+const PropC={draft:'#6b7ba8',sent:'#5b63f5',negotiating:'#f97316',approved:'#22c55e',rejected:'#ef4444'};
+const PropL={draft:'Rascunho',sent:'Enviada',negotiating:'Negociando',approved:'Aprovada',rejected:'Recusada'};
 const SC={todo:"#6b7ba8",in_progress:"#6366f1",review:"#f59e0b",done:"#22c55e"};
 const SL={todo:"A Fazer",in_progress:"Em Progresso",review:"Em Revisão",done:"Concluído"};
 const PC={low:"#22c55e",medium:"#f59e0b",high:"#f97316",urgent:"#ef4444"};
@@ -74,13 +78,14 @@ const INIT={
     {id:10,projectId:1,title:"Revisão pelo cliente",assignee:1,status:"review",priority:"high",due:"2025-02-08",tags:["aprovação"],desc:"Enviar para Nike"},
   ],
   clients:[
-    {id:1,name:"Nike Brasil",segment:"Esporte",status:"active",manager:1,retainer:15000,projects:2,contact:"Renata Campos",email:"renata@nike.com.br",phone:"(11)99999-0001",since:"2023-03-01",revenue:87000},
-    {id:2,name:"Café Gourmet",segment:"Food & Bev",status:"active",manager:2,retainer:8000,projects:1,contact:"João Pereira",email:"joao@cafegourmet.com",phone:"(11)98888-0002",since:"2024-01-15",revenue:32000},
-    {id:3,name:"TechStart SA",segment:"Tecnologia",status:"prospect",manager:4,retainer:0,projects:1,contact:"Marina Costa",email:"marina@techstart.io",phone:"(11)97777-0003",since:"2024-11-01",revenue:0},
-    {id:4,name:"Bella Moda",segment:"Fashion",status:"active",manager:1,retainer:5000,projects:1,contact:"Fernanda Lima",email:"fe@bellamoda.com",phone:"(11)96666-0004",since:"2023-09-10",revenue:21000},
-    {id:5,name:"Auto Premium",segment:"Automotivo",status:"paused",manager:3,retainer:0,projects:1,contact:"Carlos Rocha",email:"carlos@autopremium.com",phone:"(11)95555-0005",since:"2024-05-20",revenue:8000},
-    {id:6,name:"MedCare",segment:"Saúde",status:"active",manager:1,retainer:12000,projects:1,contact:"Dra. Paula",email:"paula@medcare.com",phone:"(11)94444-0006",since:"2024-07-01",revenue:25000},
+    {id:1,name:"Nike Brasil",segment:"Esporte",status:"active",manager:1,retainer:15000,projects:2,contact:"Renata Campos",email:"renata@nike.com.br",phone:"(11)99999-0001",cnpj:"60.343.431/0001-04",address:"Av. Nações Unidas, 12901 - SP",website:"nike.com.br",since:"2023-03-01",revenue:87000,nps:9,notes:"Cliente premium. Reunião semanal às 3as feiras às 10h.",interactions:[{type:"meeting",note:"Briefing campanha Q1 — alinhamento de objetivos e KPIs",date:"2025-01-15",user:1},{type:"email",note:"Envio de proposta campanha verão com orçamento detalhado",date:"2025-01-10",user:1},{type:"call",note:"Call de alinhamento de metas anuais com a Renata",date:"2025-01-05",user:1}]},
+    {id:2,name:"Café Gourmet",segment:"Food & Bev",status:"active",manager:2,retainer:8000,projects:1,contact:"João Pereira",email:"joao@cafegourmet.com",phone:"(11)98888-0002",cnpj:"12.345.678/0001-90",address:"Rua Augusta, 500 - SP",website:"cafegourmet.com.br",since:"2024-01-15",revenue:32000,nps:8,notes:"Prefere reuniões presenciais. Muito exigente com o visual.",interactions:[{type:"meeting",note:"Aprovação das 3 variações de logo — cliente escolheu a versão B",date:"2025-01-22",user:2}]},
+    {id:3,name:"TechStart SA",segment:"Tecnologia",status:"prospect",manager:4,retainer:0,projects:1,contact:"Marina Costa",email:"marina@techstart.io",phone:"(11)97777-0003",cnpj:"98.765.432/0001-11",address:"Rua Faria Lima, 1000 - SP",website:"techstart.io",since:"2024-11-01",revenue:0,nps:null,notes:"Lead quente. Decisão de contrato até fevereiro.",interactions:[{type:"call",note:"Primeira conversa comercial — apresentação de portfólio",date:"2025-01-12",user:4}]},
+    {id:4,name:"Bella Moda",segment:"Fashion",status:"active",manager:1,retainer:5000,projects:1,contact:"Fernanda Lima",email:"fe@bellamoda.com",phone:"(11)96666-0004",cnpj:"11.222.333/0001-55",address:"Av. Paulista, 200 - SP",website:"bellamoda.com.br",since:"2023-09-10",revenue:21000,nps:7,notes:"Responde bem por WhatsApp. Foco em engajamento orgânico.",interactions:[]},
+    {id:5,name:"Auto Premium",segment:"Automotivo",status:"paused",manager:3,retainer:0,projects:1,contact:"Carlos Rocha",email:"carlos@autopremium.com",phone:"(11)95555-0005",cnpj:"55.666.777/0001-22",address:"Av. Brasil, 3000 - SP",website:"autopremium.com.br",since:"2024-05-20",revenue:8000,nps:6,notes:"Contrato pausado. Retomar contato em março.",interactions:[]},
+    {id:6,name:"MedCare",segment:"Saúde",status:"active",manager:1,retainer:12000,projects:1,contact:"Dra. Paula Alves",email:"paula@medcare.com",phone:"(11)94444-0006",cnpj:"33.444.555/0001-77",address:"Rua Oscar Freire, 100 - SP",website:"medcare.com.br",since:"2024-07-01",revenue:25000,nps:10,notes:"NPS 10! Cliente muito satisfeita. Potencial enorme de expansão.",interactions:[{type:"meeting",note:"Briefing para produção do vídeo institucional — aprovado roteiro",date:"2025-01-16",user:1}]},
   ],
+  leads:
   leads:[
     {id:1,company:"Restaurante Sabor+",contact:"Marcos Silva",email:"marcos@sabor.com",source:"referral",stage:"proposal",value:18000,owner:1,notes:"Social media + ads"},
     {id:2,company:"Academia FitLife",contact:"Roberta Melo",email:"rob@fitlife.com",source:"inbound",stage:"qualified",value:9500,owner:3,notes:"Foco em Instagram"},
@@ -104,6 +109,12 @@ const INIT={
     {id:4,client:"MedCare",project:"Vídeo Institucional",number:"NF-2025-004",status:"draft",total:12500,due:"2025-02-10",paid:null},
     {id:5,client:"Nike Brasil",project:"Campanha Verão 2025",number:"NF-2025-005",status:"sent",total:17000,due:"2025-02-15",paid:null},
     {id:6,client:"Auto Premium",project:"Google Ads Setup",number:"NF-2024-098",status:"paid",total:7800,due:"2025-01-12",paid:"2025-01-11"},
+  ],
+  proposals:[
+    {id:1,leadId:1,title:"Social Media + Google Ads - Sabor+",status:"sent",total:18000,valid:"2025-02-10",created:"2025-01-08",items:[{desc:"Gestão Social Media",qty:1,price:8000},{desc:"Gestão Google Ads",qty:1,price:6000},{desc:"Criação conteúdo",qty:1,price:4000}]},
+    {id:2,leadId:2,title:"Pacote Instagram - FitLife",status:"draft",total:9500,valid:"2025-02-15",created:"2025-01-10",items:[{desc:"Gestão Instagram",qty:1,price:5000},{desc:"Posts mensais",qty:12,price:375}]},
+    {id:3,leadId:5,title:"Social Media - Pet Amor",status:"negotiating",total:7200,valid:"2025-01-30",created:"2025-01-15",items:[{desc:"Gestão redes",qty:1,price:5200},{desc:"Criação conteúdo",qty:1,price:2000}]},
+    {id:4,leadId:6,title:"Marketing Digital - Escola Futuro",status:"approved",total:22000,valid:"2025-02-01",created:"2024-12-20",items:[{desc:"Site institucional",qty:1,price:12000},{desc:"Social Media 6m",qty:6,price:1500},{desc:"Google Ads setup",qty:1,price:1000}]},
   ],
   timeLogs:[
     {id:1,user:2,project:"Campanha Verão 2025",task:"Criação de peças",hours:12,date:"2025-01-20",billable:true},
@@ -328,7 +339,16 @@ function Tasks({d,sd}){
 // ── CLIENTS ──────────────────────────────────────
 function Clients({d,sd}){
   const [sel,setSel]=useState(null);
+  const [tab,setTab]=useState('info');
+  const [intForm,setIntForm]=useState({type:'call',note:''});
+  const [intModal,setIntModal]=useState(false);
   const [modal,setModal]=useState(false);
+  const addInteraction=()=>{
+    if(!intForm.note.trim())return;
+    const ni={type:intForm.type,note:intForm.note,date:new Date().toISOString().split('T')[0],user:ME.id};
+    sd(x=>({...x,clients:x.clients.map(c=>c.id===sel?{...c,interactions:[ni,...(c.interactions||[])]}:c)}));
+    setIntModal(false);setIntForm({type:'call',note:''});
+  };
   const [form,setForm]=useState({name:'',segment:'',status:'active',contact:'',email:'',phone:'',retainer:'',manager:1});
   const save=()=>{if(!form.name)return;sd(x=>({...x,clients:[...x.clients,{...form,id:Date.now(),retainer:Number(form.retainer)||0,projects:0,revenue:0,since:new Date().toISOString().split('T')[0],manager:Number(form.manager)}]}));setModal(false);};
   const cl=sel?d.clients.find(c=>c.id===sel):null;
@@ -355,11 +375,39 @@ function Clients({d,sd}){
           </div>)}
         </div>
       </div>
-      {cl&&<div style={{width:310,borderLeft:'1px solid var(--border)',padding:18,overflowY:'auto',background:'var(--sidebar)'}} className="fi">
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:18}}>
-          <div className="syne" style={{fontSize:14,fontWeight:700}}>{cl.name}</div>
-          <button onClick={()=>setSel(null)} style={{background:'none',border:'none',color:'var(--muted)',fontSize:16}}>✕</button>
+      {cl&&<div style={{width:340,borderLeft:'1px solid var(--border)',background:'var(--sidebar)',display:'flex',flexDirection:'column'}} className="fi">
+        <div style={{padding:'14px 16px',borderBottom:'1px solid var(--border)',display:'flex',justifyContent:'space-between',alignItems:'center',flexShrink:0}}>
+          <div><div className="syne" style={{fontSize:14,fontWeight:700}}>{cl.name}</div><SBadge s={cl.status} map={ClC} labels={ClL}/></div>
+          <button onClick={()=>setSel(null)} style={{background:'none',border:'none',color:'var(--muted)',fontSize:16,cursor:'pointer'}}>✕</button>
         </div>
+        <div style={{display:'flex',borderBottom:'1px solid var(--border)',flexShrink:0}}>
+          {[['info','📋 Info'],['projects','🚀 Projetos'],['interactions','💬 Histórico']].map(([k,l])=><button key={k} onClick={()=>setTab(k)} style={{flex:1,padding:'8px 0',border:'none',background:'transparent',color:tab===k?'var(--accent)':'var(--muted)',fontSize:11,fontWeight:tab===k?700:400,borderBottom:tab===k?'2px solid var(--accent)':'2px solid transparent',cursor:'pointer'}}>{l}</button>)}
+        </div>
+        <div style={{flex:1,overflowY:'auto',padding:16}}>
+          {tab==='info'&&<>
+            {[['🏢 CNPJ',cl.cnpj],['👤 Contato',cl.contact],['📧 E-mail',cl.email],['📞 Telefone',cl.phone],['🌐 Website',cl.website],['📍 Endereço',cl.address],['📅 Cliente desde',cl.since?new Date(cl.since+'T12:00').toLocaleDateString('pt-BR'):null],['💰 Retainer',cl.retainer?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(cl.retainer)+'/mês':null],['💵 Receita Total',new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(cl.revenue||0)]].filter(([,v])=>v).map(([k,v])=><div key={k} style={{marginBottom:10,paddingBottom:10,borderBottom:'1px solid var(--border)'}}><div style={{fontSize:9,color:'var(--muted)',fontWeight:700,marginBottom:2}}>{k}</div><div style={{fontSize:12}}>{v}</div></div>)}
+            {cl.notes&&<div style={{padding:'10px',background:'var(--card)',borderRadius:8,marginBottom:10}}><div style={{fontSize:9,color:'var(--muted)',fontWeight:700,marginBottom:3}}>📝 NOTAS</div><div style={{fontSize:12,color:'var(--muted2,#8fa3cc)',lineHeight:1.5}}>{cl.notes}</div></div>}
+            {cl.nps!=null&&<div style={{marginBottom:10}}><div style={{fontSize:9,color:'var(--muted)',fontWeight:700,marginBottom:5}}>NPS SCORE</div><div style={{display:'flex',gap:2,marginBottom:3}}>{[...Array(10)].map((_,i)=><div key={i} style={{height:6,flex:1,borderRadius:2,background:i<cl.nps?(cl.nps>=9?'#22c55e':cl.nps>=7?'#f59e0b':'#ef4444'):'var(--border)'}}/>)}</div><div style={{fontSize:11,color:'var(--muted)',fontWeight:600}}>{cl.nps}/10</div></div>}
+            <button onClick={()=>setIntModal(true)} style={{background:'var(--accent)',color:'#fff',border:'none',borderRadius:8,padding:'7px 14px',fontSize:11,cursor:'pointer',fontWeight:600,width:'100%',marginTop:4}}>+ Registrar Interação</button>
+          </>}
+          {tab==='projects'&&<>
+            {d.projects.filter(p=>p.clientId===cl.id||p.client===cl.id||p.client===cl.name).map(p=><div key={p.id} style={{padding:'10px 12px',background:'var(--card)',borderRadius:9,marginBottom:8,borderLeft:`3px solid ${p.color}`}}>
+              <div style={{fontSize:12,fontWeight:600,marginBottom:4}}>{p.name}</div>
+              <div style={{background:'var(--border)',borderRadius:999,height:5,overflow:'hidden',marginBottom:4}}><div style={{width:(p.progress||0)+'%',background:p.color,height:'100%',borderRadius:999}}/></div>
+              <div style={{display:'flex',justifyContent:'space-between'}}><SBadge s={p.status} map={SC} labels={SL}/><span style={{fontSize:10,color:'var(--muted)'}}>{p.progress||0}%</span></div>
+            </div>)}
+            {d.projects.filter(p=>p.clientId===cl.id||p.client===cl.id||p.client===cl.name).length===0&&<div style={{textAlign:'center',padding:'20px',color:'var(--muted)',fontSize:12}}>📭 Nenhum projeto</div>}
+          </>}
+          {tab==='interactions'&&<>
+            <button onClick={()=>setIntModal(true)} style={{background:'var(--accent)',color:'#fff',border:'none',borderRadius:8,padding:'7px 14px',fontSize:11,cursor:'pointer',fontWeight:600,width:'100%',marginBottom:12}}>+ Nova Interação</button>
+            {(cl.interactions||[]).map((int,i)=>{const u=USERS.find(x=>x.id===int.user);const icons={call:'📞',email:'📧',meeting:'🤝',whatsapp:'💬',note:'📝'};return <div key={i} style={{display:'flex',gap:9,marginBottom:12,paddingBottom:12,borderBottom:'1px solid var(--border)'}}>
+              <div style={{width:32,height:32,borderRadius:8,background:'var(--card)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,flexShrink:0}}>{icons[int.type]||'📌'}</div>
+              <div style={{flex:1}}><div style={{fontSize:12,lineHeight:1.4,marginBottom:4}}>{int.note}</div><div style={{display:'flex',gap:6,alignItems:'center'}}>{u&&<div style={{width:16,height:16,borderRadius:'50%',background:u.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:7,fontWeight:800,color:'#fff'}}>{u.avatar}</div>}<span style={{fontSize:10,color:'var(--muted)'}}>{u?.name?.split(' ')[0]} · {int.date?new Date(int.date+'T12:00').toLocaleDateString('pt-BR'):'—'}</span></div></div>
+            </div>;})}
+            {(cl.interactions||[]).length===0&&<div style={{textAlign:'center',padding:'20px',color:'var(--muted)',fontSize:12}}>💬 Nenhuma interação registrada<br/><span style={{fontSize:11}}>Registre calls, reuniões e emails</span></div>}
+          </>}
+        </div>
+      </div>
         <SBadge s={cl.status} map={ClC} labels={ClL}/>
         <div style={{marginTop:14}}>
           {[['Segmento',cl.segment],['Contato',cl.contact],['E-mail',cl.email],['Telefone',cl.phone],['Cliente desde',cl.since],['Retainer',fmt(cl.retainer)+'/mês'],['Receita total',fmt(cl.revenue)]].map(([k,v])=><div key={k} style={{marginBottom:11,paddingBottom:11,borderBottom:'1px solid var(--border)'}}><div style={{fontSize:10,color:'var(--muted)',marginBottom:2}}>{k}</div><div style={{fontSize:12,fontWeight:500}}>{v||'—'}</div></div>)}
@@ -379,6 +427,12 @@ function Clients({d,sd}){
         <div><div style={{fontSize:12,color:'var(--muted)',marginBottom:5}}>Gerente</div><select value={form.manager} onChange={e=>setForm(f=>({...f,manager:Number(e.target.value)}))}>{USERS.map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
       </div>
       <div style={{display:'flex',gap:8,marginTop:18,justifyContent:'flex-end'}}><button className="btn btn-ghost" onClick={()=>setModal(false)}>Cancelar</button><button className="btn btn-primary" onClick={save}>Salvar</button></div>
+    </div></div>}
+    {intModal&&<div className="mo"><div className="mp" style={{width:420}}>
+      <div style={{display:'flex',justifyContent:'space-between',marginBottom:18}}><div className="syne" style={{fontSize:14,fontWeight:700}}>Nova Interação</div><button onClick={()=>setIntModal(false)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:7,padding:'3px 8px',color:'var(--muted)',cursor:'pointer'}}>✕</button></div>
+      <div style={{marginBottom:12}}><div style={{fontSize:10,color:'var(--muted)',marginBottom:4,fontWeight:600}}>TIPO</div><select value={intForm.type} onChange={e=>setIntForm(f=>({...f,type:e.target.value}))}>{[['call','📞 Ligação'],['email','📧 E-mail'],['meeting','🤝 Reunião'],['whatsapp','💬 WhatsApp'],['note','📝 Nota interna']].map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></div>
+      <div style={{marginBottom:18}}><div style={{fontSize:10,color:'var(--muted)',marginBottom:4,fontWeight:600}}>DESCRIÇÃO</div><textarea value={intForm.note} onChange={e=>setIntForm(f=>({...f,note:e.target.value}))} rows={4} style={{resize:'vertical'}} placeholder="Descreva o que foi discutido ou anotado..."/></div>
+      <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}><button onClick={()=>setIntModal(false)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:8,padding:'7px 14px',color:'var(--muted)',cursor:'pointer',fontWeight:600}}>Cancelar</button><button className="btn bp" onClick={addInteraction}>Registrar</button></div>
     </div></div>}
   </div>;
 }
@@ -645,12 +699,232 @@ function Calendar({d}){
 }
 
 // ── SIDEBAR + APP ────────────────────────────────
-const NAV=[{id:'dashboard',i:'⚡',l:'Dashboard'},{id:'projects',i:'🚀',l:'Projetos'},{id:'tasks',i:'✅',l:'Tarefas'},{id:'clients',i:'🏢',l:'Clientes'},{id:'leads',i:'🎯',l:'Leads'},{id:'campaigns',i:'📢',l:'Campanhas'},{id:'reports',i:'📊',l:'Relatórios'},{id:'finance',i:'💰',l:'Financeiro'},{id:'calendar',i:'📅',l:'Calendário'}];
+const NAV=[{id:'dashboard',i:'⚡',l:'Dashboard'},{id:'projects',i:'🚀',l:'Projetos'},{id:'tasks',i:'✅',l:'Tarefas'},{id:'clients',i:'🏢',l:'Clientes'},{id:'leads',i:'🎯',l:'Leads'},{id:'proposals',i:'📋',l:'Propostas'},{id:'campaigns',i:'📢',l:'Campanhas'},{id:'reports',i:'📊',l:'Relatórios'},{id:'finance',i:'💰',l:'Financeiro'},{id:'calendar',i:'📅',l:'Calendário'},{id:'team',i:'👥',l:'Equipe'},{id:'profile',i:'🧑',l:'Meu Perfil'}];
 
+
+// ── PROPOSALS MODULE ──────────────────────────────
+function Proposals({d,sd}){
+  const [modal,setModal]=useState(false);
+  const [detail,setDetail]=useState(null);
+  const [form,setForm]=useState({leadId:'',title:'',valid:'',items:[{desc:'',qty:1,price:''}]});
+  const totForm=form.items.reduce((s,i)=>s+(Number(i.qty)||0)*(Number(i.price)||0),0);
+  const addItem=()=>setForm(f=>({...f,items:[...f.items,{desc:'',qty:1,price:''}]}));
+  const updItem=(i,k,v)=>setForm(f=>({...f,items:f.items.map((it,idx)=>idx===i?{...it,[k]:v}:it)}));
+  const save=()=>{
+    if(!form.title)return;
+    sd(prev=>({...prev,proposals:[...(prev.proposals||[]),{...form,id:Date.now(),status:'draft',total:totForm,created:new Date().toISOString().split('T')[0],leadId:Number(form.leadId),items:form.items.map(i=>({...i,qty:Number(i.qty),price:Number(i.price)}))}]}));
+    setModal(false);setForm({leadId:'',title:'',valid:'',items:[{desc:'',qty:1,price:''}]});
+  };
+  const upd=(id,status)=>sd(prev=>({...prev,proposals:prev.proposals.map(p=>p.id===id?{...p,status}:p)}));
+  const PropC2={draft:'#6b7ba8',sent:'#5b63f5',negotiating:'#f97316',approved:'#22c55e',rejected:'#ef4444'};
+  const PropL2={draft:'Rascunho',sent:'Enviada',negotiating:'Negociando',approved:'Aprovada',rejected:'Recusada'};
+  const proposals=d.proposals||[];
+  return <div style={{display:'flex',flexDirection:'column',height:'100%'}}>
+    <div style={{borderBottom:'1px solid var(--border)',padding:'12px 20px',display:'flex',alignItems:'center',justifyContent:'space-between',background:'var(--sidebar)',flexShrink:0}}>
+      <div className="syne" style={{fontSize:15,fontWeight:700}}>Propostas Comerciais <span style={{fontSize:11,color:'var(--muted)',fontFamily:'DM Sans',fontWeight:400}}>— {proposals.length} propostas · {new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(proposals.reduce((s,p)=>s+p.total,0))} em total</span></div>
+      <button className="btn bp" onClick={()=>setModal(true)}>+ Nova Proposta</button>
+    </div>
+    <div style={{flex:1,display:'flex',overflow:'hidden'}}>
+      <div style={{flex:1,overflowY:'auto',padding:18}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(290px,1fr))',gap:12}}>
+          {proposals.map(p=>{
+            const lead=d.leads.find(l=>l.id===p.leadId);
+            const c=PropC2[p.status]||'#6b7ba8';
+            return <div key={p.id} className="card" onClick={()=>setDetail(detail&&detail.id===p.id?null:p)} style={{cursor:'pointer',borderTop:`3px solid ${c}`,transition:'all .15s'}}>
+              <div style={{display:'flex',justifyContent:'space-between',marginBottom:8}}>
+                <div style={{fontSize:13,fontWeight:700,flex:1,paddingRight:8,lineHeight:1.3}}>{p.title}</div>
+                <span style={{background:c+'1a',color:c,border:'1px solid '+c+'33',borderRadius:99,padding:'2px 8px',fontSize:10,fontWeight:700,whiteSpace:'nowrap'}}>{PropL2[p.status]||p.status}</span>
+              </div>
+              {lead&&<div style={{fontSize:11,color:'var(--muted)',marginBottom:8}}>🎯 {lead.company} · {lead.contact}</div>}
+              <div style={{fontSize:22,fontWeight:800,color:'#22c55e',marginBottom:10}}>{new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(p.total)}</div>
+              <div style={{fontSize:10,color:'var(--muted)',marginBottom:10}}>Criada: {p.created?new Date(p.created+'T12:00').toLocaleDateString('pt-BR'):'—'} · Válida até: {p.valid?new Date(p.valid+'T12:00').toLocaleDateString('pt-BR'):'—'}</div>
+              <div style={{display:'flex',gap:5,flexWrap:'wrap'}}>
+                {p.status==='draft'&&<button onClick={e=>{e.stopPropagation();upd(p.id,'sent');}} style={{fontSize:10,padding:'4px 10px',borderRadius:6,background:'#5b63f511',color:'#5b63f5',border:'none',cursor:'pointer',fontWeight:600}}>📤 Enviar</button>}
+                {p.status==='sent'&&<button onClick={e=>{e.stopPropagation();upd(p.id,'approved');}} style={{fontSize:10,padding:'4px 10px',borderRadius:6,background:'#22c55e11',color:'#22c55e',border:'none',cursor:'pointer',fontWeight:600}}>✅ Aprovar</button>}
+                {['sent','negotiating'].includes(p.status)&&<button onClick={e=>{e.stopPropagation();upd(p.id,'negotiating');}} style={{fontSize:10,padding:'4px 10px',borderRadius:6,background:'#f9731611',color:'#f97316',border:'none',cursor:'pointer',fontWeight:600}}>🤝 Negociando</button>}
+                {['sent','negotiating'].includes(p.status)&&<button onClick={e=>{e.stopPropagation();upd(p.id,'rejected');}} style={{fontSize:10,padding:'4px 10px',borderRadius:6,background:'#ef444411',color:'#ef4444',border:'none',cursor:'pointer',fontWeight:600}}>✕ Recusar</button>}
+              </div>
+            </div>;
+          })}
+        </div>
+      </div>
+      {detail&&<div style={{width:340,borderLeft:'1px solid var(--border)',background:'var(--sidebar)',padding:16,overflowY:'auto'}}>
+        <div style={{display:'flex',justifyContent:'space-between',marginBottom:14}}>
+          <div className="syne" style={{fontSize:14,fontWeight:700}}>{detail.title}</div>
+          <button onClick={()=>setDetail(null)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:7,padding:'3px 8px',color:'var(--muted)',cursor:'pointer',fontSize:13}}>✕</button>
+        </div>
+        <div style={{fontSize:10,color:'var(--muted)',marginBottom:10,textTransform:'uppercase',letterSpacing:.5,fontWeight:600}}>ITENS DA PROPOSTA</div>
+        {(detail.items||[]).map((item,i)=><div key={i} style={{display:'flex',justifyContent:'space-between',padding:'9px 11px',background:'var(--card)',borderRadius:8,marginBottom:6}}>
+          <div><div style={{fontSize:12,fontWeight:600}}>{item.desc}</div><div style={{fontSize:10,color:'var(--muted)'}}>Qtd: {item.qty}</div></div>
+          <div style={{textAlign:'right'}}><div style={{fontSize:13,fontWeight:700,color:'#22c55e'}}>{new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format((item.price||0)*(item.qty||1))}</div><div style={{fontSize:10,color:'var(--muted)'}}>{new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(item.price||0)} × {item.qty}</div></div>
+        </div>)}
+        <div style={{padding:'11px',background:'var(--card)',borderRadius:8,marginTop:4,display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
+          <span style={{fontWeight:700,fontSize:12}}>TOTAL</span>
+          <span style={{fontSize:20,fontWeight:800,color:'#22c55e'}}>{new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(detail.total)}</span>
+        </div>
+      </div>}
+    </div>
+    {modal&&<div className="mo"><div className="mp" style={{width:600}}>
+      <div style={{display:'flex',justifyContent:'space-between',marginBottom:18}}><div className="syne" style={{fontSize:15,fontWeight:700}}>Nova Proposta</div><button onClick={()=>setModal(false)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:7,padding:'3px 8px',color:'var(--muted)',cursor:'pointer'}}>✕</button></div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:14}}>
+        <div><div style={{fontSize:10,color:'var(--muted)',marginBottom:4,fontWeight:600}}>TÍTULO</div><input type="text" value={form.title} onChange={e=>setForm(f=>({...f,title:e.target.value}))} placeholder="Ex: Social Media + Google Ads"/></div>
+        <div><div style={{fontSize:10,color:'var(--muted)',marginBottom:4,fontWeight:600}}>LEAD</div><select value={form.leadId} onChange={e=>setForm(f=>({...f,leadId:e.target.value}))}><option value="">Selecione</option>{d.leads.map(l=><option key={l.id} value={l.id}>{l.company}</option>)}</select></div>
+        <div><div style={{fontSize:10,color:'var(--muted)',marginBottom:4,fontWeight:600}}>VÁLIDA ATÉ</div><input type="date" value={form.valid} onChange={e=>setForm(f=>({...f,valid:e.target.value}))}/></div>
+      </div>
+      <div style={{fontSize:10,color:'var(--muted)',marginBottom:8,fontWeight:600,textTransform:'uppercase'}}>ITENS</div>
+      {form.items.map((item,i)=><div key={i} style={{display:'grid',gridTemplateColumns:'1fr 70px 100px 32px',gap:8,marginBottom:8,alignItems:'end'}}>
+        <input type="text" value={item.desc} onChange={e=>updItem(i,'desc',e.target.value)} placeholder="Descrição do serviço"/>
+        <input type="number" value={item.qty} onChange={e=>updItem(i,'qty',e.target.value)} placeholder="Qtd" min={1}/>
+        <input type="number" value={item.price} onChange={e=>updItem(i,'price',e.target.value)} placeholder="R$ Valor"/>
+        <button onClick={()=>setForm(f=>({...f,items:f.items.filter((_,idx)=>idx!==i)}))} style={{background:'#ef444422',color:'#ef4444',border:'none',borderRadius:6,padding:'8px',cursor:'pointer',fontSize:12}}>✕</button>
+      </div>)}
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
+        <button onClick={addItem} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:7,padding:'6px 12px',color:'var(--muted2)',fontSize:11,cursor:'pointer'}}>+ Adicionar Item</button>
+        <div style={{fontSize:16,fontWeight:800,color:'#22c55e'}}>Total: {new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(totForm)}</div>
+      </div>
+      <div style={{display:'flex',gap:8,justifyContent:'flex-end'}}><button onClick={()=>setModal(false)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:8,padding:'8px 16px',color:'var(--muted)',cursor:'pointer',fontWeight:600}}>Cancelar</button><button className="btn bp" onClick={save}>Criar Proposta</button></div>
+    </div></div>}
+  </div>;
+}
+
+// ── TEAM MODULE ───────────────────────────────────
+function Team({d}){
+  const [sel,setSel]=useState(null);
+  const user=sel?USERS.find(u=>u.id===sel):null;
+  const fmtD=dt=>dt?new Date(dt+'T12:00').toLocaleDateString('pt-BR'):'—';
+  return <div style={{display:'flex',flexDirection:'column',height:'100%'}}>
+    <div style={{borderBottom:'1px solid var(--border)',padding:'12px 20px',background:'var(--sidebar)',flexShrink:0}}>
+      <div className="syne" style={{fontSize:15,fontWeight:700}}>Equipe <span style={{fontSize:11,color:'var(--muted)',fontFamily:'DM Sans',fontWeight:400}}>— {USERS.length} membros</span></div>
+    </div>
+    <div style={{flex:1,display:'flex',overflow:'hidden'}}>
+      <div style={{flex:1,overflowY:'auto',padding:18}}>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(265px,1fr))',gap:12}}>
+          {USERS.map(u=>{
+            const tasks=d.tasks.filter(t=>(t.assignees||[]).includes(u.id));
+            const done=tasks.filter(t=>t.status==='done').length;
+            const hours=(d.timeLogs||[]).filter(l=>l.userId===u.id||l.user===u.id).reduce((s,l)=>s+l.hours,0);
+            const projs=[...new Set(tasks.map(t=>t.projectId))].length;
+            return <div key={u.id} className="card" onClick={()=>setSel(sel===u.id?null:u.id)} style={{cursor:'pointer',border:'1px solid '+(sel===u.id?'var(--accent)':'var(--border)'),transition:'all .15s'}}>
+              <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:14}}>
+                <div style={{position:'relative',flexShrink:0}}>
+                  <div style={{width:52,height:52,borderRadius:'50%',background:u.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18,fontWeight:800,color:'#fff'}}>{u.avatar}</div>
+                  <div style={{position:'absolute',bottom:0,right:0,width:14,height:14,borderRadius:'50%',background:u.online?'#22c55e':'var(--muted)',border:'2px solid var(--sidebar)'}}/>
+                </div>
+                <div style={{flex:1}}><div style={{fontSize:15,fontWeight:700}}>{u.name}</div><div style={{fontSize:11,color:'var(--muted)',marginTop:1}}>{u.role}</div><div style={{fontSize:10,color:'var(--muted)',marginTop:1}}>{u.dept||''}</div></div>
+              </div>
+              <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:7,marginBottom:12}}>
+                {[['Tarefas',tasks.length,'var(--accent)'],['Concluídas',done,'#22c55e'],['Horas',hours+'h','#f59e0b'],['Projetos',projs,'#ec4899']].map(([l,v,c])=><div key={l} style={{textAlign:'center',background:'var(--card-alt,#161e2e)',borderRadius:7,padding:'6px 3px'}}><div style={{fontSize:14,fontWeight:800,color:c}}>{v}</div><div style={{fontSize:8,color:'var(--muted)'}}>{l}</div></div>)}
+              </div>
+              {tasks.length>0&&<div><div style={{fontSize:9,color:'var(--muted)',marginBottom:4}}>TAXA DE CONCLUSÃO</div><div style={{background:'var(--border)',borderRadius:999,height:5,overflow:'hidden'}}><div style={{width:tasks.length?done/tasks.length*100+'%':'0%',background:u.color,height:'100%',borderRadius:999}}/></div><div style={{fontSize:10,color:'var(--muted)',marginTop:2}}>{tasks.length?Math.round(done/tasks.length*100):0}%</div></div>}
+              {(u.skills||[]).length>0&&<div style={{marginTop:10,display:'flex',gap:4,flexWrap:'wrap'}}>{(u.skills||[]).map(s=><span key={s} style={{background:'var(--border)',color:'var(--muted2)',borderRadius:99,padding:'2px 7px',fontSize:9,fontWeight:600}}>{s}</span>)}</div>}
+            </div>;
+          })}
+        </div>
+      </div>
+      {user&&<div style={{width:340,borderLeft:'1px solid var(--border)',background:'var(--sidebar)',padding:16,overflowY:'auto'}}>
+        <div style={{display:'flex',justifyContent:'space-between',marginBottom:16}}>
+          <div style={{display:'flex',gap:12,alignItems:'center'}}>
+            <div style={{position:'relative',flexShrink:0}}><div style={{width:52,height:52,borderRadius:'50%',background:user.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:18,fontWeight:800,color:'#fff'}}>{user.avatar}</div><div style={{position:'absolute',bottom:0,right:0,width:14,height:14,borderRadius:'50%',background:user.online?'#22c55e':'var(--muted)',border:'2px solid var(--sidebar)'}}/></div>
+            <div><div className="syne" style={{fontSize:15,fontWeight:700}}>{user.name}</div><div style={{fontSize:11,color:'var(--muted)'}}>{user.role}</div></div>
+          </div>
+          <button onClick={()=>setSel(null)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:7,padding:'3px 8px',color:'var(--muted)',cursor:'pointer',fontSize:13}}>✕</button>
+        </div>
+        {(user.bio)&&<div style={{padding:'10px',background:'var(--card)',borderRadius:8,marginBottom:12}}><div style={{fontSize:12,color:'var(--text2,#8fa3cc)',lineHeight:1.6}}>{user.bio}</div></div>}
+        {[['📧 E-mail',user.email],['📞 Telefone',user.phone],['🏢 Departamento',user.dept],['📅 Desde',fmtD(user.joined)]].filter(([,v])=>v).map(([k,v])=><div key={k} style={{marginBottom:9,paddingBottom:9,borderBottom:'1px solid var(--border)'}}><div style={{fontSize:9,color:'var(--muted)',fontWeight:700,marginBottom:2}}>{k}</div><div style={{fontSize:12}}>{v}</div></div>)}
+        {(user.skills||[]).length>0&&<div style={{marginBottom:12}}><div style={{fontSize:10,color:'var(--muted)',fontWeight:700,marginBottom:6}}>HABILIDADES</div><div style={{display:'flex',gap:5,flexWrap:'wrap'}}>{user.skills.map(s=><span key={s} style={{background:'var(--accent)22',color:'var(--accent)',borderRadius:99,padding:'3px 9px',fontSize:10,fontWeight:600}}>{s}</span>)}</div></div>}
+        <div><div style={{fontSize:10,color:'var(--muted)',fontWeight:700,marginBottom:8}}>TAREFAS ABERTAS</div>
+          {d.tasks.filter(t=>(t.assignees||[]).includes(user.id)&&t.status!=='done').slice(0,6).map(t=><div key={t.id} style={{display:'flex',gap:7,padding:'7px 9px',background:'var(--card)',borderRadius:8,marginBottom:5,alignItems:'center'}}>
+            <div style={{width:7,height:7,borderRadius:'50%',background:{todo:'#6b7ba8',in_progress:'#5b63f5',review:'#f59e0b',done:'#22c55e'}[t.status]||'var(--muted)',flexShrink:0}}/>
+            <span style={{fontSize:11,flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t.title}</span>
+          </div>)}
+          {d.tasks.filter(t=>(t.assignees||[]).includes(user.id)&&t.status!=='done').length===0&&<div style={{textAlign:'center',padding:'16px',color:'var(--muted)',fontSize:12}}>🎉 Nenhuma tarefa aberta</div>}
+        </div>
+      </div>}
+    </div>
+  </div>;
+}
+
+// ── PROFILE MODULE ────────────────────────────────
+function Profile({d}){
+  const u=ME;
+  const tasks=d.tasks.filter(t=>(t.assignees||[]).includes(u.id));
+  const done=tasks.filter(t=>t.status==='done').length;
+  const hours=(d.timeLogs||[]).filter(l=>l.userId===u.id||l.user===u.id).reduce((s,l)=>s+l.hours,0);
+  const billH=(d.timeLogs||[]).filter(l=>(l.userId===u.id||l.user===u.id)&&l.billable).reduce((s,l)=>s+l.hours,0);
+  const fmtD=dt=>dt?new Date(dt+'T12:00').toLocaleDateString('pt-BR'):'—';
+  const fmt2=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0}).format(n||0);
+  const [editBio,setEditBio]=useState(false);
+  const [bio,setBio]=useState(u.bio||'');
+  return <div style={{overflowY:'auto',padding:24,background:'var(--bg)'}}>
+    <div style={{maxWidth:820,margin:'0 auto'}}>
+      {/* Profile header */}
+      <div className="card" style={{marginBottom:16,display:'flex',gap:20,alignItems:'center',padding:22}}>
+        <div style={{position:'relative',flexShrink:0}}>
+          <div style={{width:80,height:80,borderRadius:'50%',background:u.color,display:'flex',alignItems:'center',justifyContent:'center',fontSize:28,fontWeight:800,color:'#fff'}}>{u.avatar}</div>
+          <div style={{position:'absolute',bottom:4,right:4,width:16,height:16,borderRadius:'50%',background:u.online?'#22c55e':'var(--muted)',border:'3px solid var(--card)'}}/>
+        </div>
+        <div style={{flex:1}}>
+          <div className="syne" style={{fontSize:24,fontWeight:800,marginBottom:3}}>{u.name}</div>
+          <div style={{fontSize:13,color:'var(--muted)',marginBottom:8}}>{u.role} · {u.dept||'Agência'}</div>
+          <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+            {(u.skills||[]).map(s=><span key={s} style={{background:'var(--accent)22',color:'var(--accent)',borderRadius:99,padding:'3px 10px',fontSize:11,fontWeight:600}}>{s}</span>)}
+          </div>
+        </div>
+        <div style={{display:'flex',gap:10,alignItems:'center'}}>
+          <span style={{background:'#22c55e11',color:'#22c55e',border:'1px solid #22c55e33',borderRadius:99,padding:'4px 12px',fontSize:11,fontWeight:700}}>🟢 Online</span>
+        </div>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:14,marginBottom:14}}>
+        {/* Bio & Contact */}
+        <div className="card">
+          <div style={{display:'flex',justifyContent:'space-between',marginBottom:12}}>
+            <div style={{fontSize:12,fontWeight:700}}>Sobre mim</div>
+            <button onClick={()=>setEditBio(!editBio)} style={{background:'transparent',border:'1px solid var(--border)',borderRadius:6,padding:'3px 9px',color:'var(--muted)',cursor:'pointer',fontSize:10,fontWeight:600}}>{editBio?'Salvar':'Editar'}</button>
+          </div>
+          {editBio?<textarea value={bio} onChange={e=>setBio(e.target.value)} rows={3} style={{resize:'vertical',width:'100%',marginBottom:10}}/>:<div style={{fontSize:12,color:'var(--text2,#8fa3cc)',lineHeight:1.6,marginBottom:12}}>{bio||'Nenhuma bio adicionada.'}</div>}
+          <div style={{borderTop:'1px solid var(--border)',paddingTop:12}}>
+            {[['📧',u.email],['📞',u.phone],['📅','Desde '+fmtD(u.joined)]].filter(([,v])=>v).map(([i,v])=><div key={v} style={{display:'flex',gap:8,alignItems:'center',marginBottom:7,fontSize:12,color:'var(--text2,#8fa3cc)'}}><span>{i}</span><span>{v}</span></div>)}
+          </div>
+        </div>
+        {/* Stats */}
+        <div className="card">
+          <div style={{fontSize:12,fontWeight:700,marginBottom:14}}>Minha Performance</div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,marginBottom:12}}>
+            {[['Total Tarefas',tasks.length,'var(--accent)'],['Concluídas',done,'#22c55e'],['Horas Totais',hours+'h','#f59e0b'],['Horas Fat.',billH+'h','#06b6d4']].map(([l,v,c])=><div key={l} style={{background:'var(--card-alt,#161e2e)',borderRadius:9,padding:'10px 12px'}}><div style={{fontSize:10,color:'var(--muted)',marginBottom:2}}>{l}</div><div className="syne" style={{fontSize:20,fontWeight:800,color:c}}>{v}</div></div>)}
+          </div>
+          {tasks.length>0&&<><div style={{fontSize:10,color:'var(--muted)',marginBottom:4}}>TAXA DE CONCLUSÃO</div><div style={{background:'var(--border)',borderRadius:999,height:8,overflow:'hidden'}}><div style={{width:Math.round(done/tasks.length*100)+'%',background:'#22c55e',height:'100%',borderRadius:999}}/></div><div style={{fontSize:11,color:'var(--muted)',marginTop:3}}>{Math.round(done/tasks.length*100)}% concluídas</div></>}
+          <div style={{marginTop:12,padding:'9px',background:'var(--card-alt,#161e2e)',borderRadius:8}}><div style={{fontSize:10,color:'var(--muted)'}}>Custo estimado (horas faturáveis)</div><div className="syne" style={{fontSize:18,fontWeight:800,color:'var(--accent)'}}>{fmt2(billH*150)}</div></div>
+        </div>
+      </div>
+      {/* My tasks */}
+      <div className="card" style={{marginBottom:14}}>
+        <div style={{fontSize:12,fontWeight:700,marginBottom:12}}>Minhas Tarefas</div>
+        {tasks.slice(0,8).map(t=>{const proj=d.projects.find(p=>p.id===t.projectId);const SC2={todo:'#6b7ba8',in_progress:'#5b63f5',review:'#f59e0b',done:'#22c55e'};const SL2={todo:'A Fazer',in_progress:'Em Progresso',review:'Em Revisão',done:'Concluído'};return <div key={t.id} style={{display:'flex',gap:10,padding:'9px 0',borderBottom:'1px solid var(--border)',alignItems:'center'}}>
+          <div style={{width:8,height:8,borderRadius:'50%',background:{low:'#22c55e',medium:'#f59e0b',high:'#f97316',urgent:'#ef4444'}[t.priority]||'var(--muted)',flexShrink:0}}/>
+          <div style={{flex:1,fontSize:12,fontWeight:500,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{t.title}</div>
+          {proj&&<span style={{fontSize:10,color:proj.color,background:proj.color+'1a',padding:'2px 7px',borderRadius:99,whiteSpace:'nowrap'}}>{proj.name}</span>}
+          <span style={{background:SC2[t.status]+'1a',color:SC2[t.status],borderRadius:99,padding:'2px 8px',fontSize:10,fontWeight:600,whiteSpace:'nowrap'}}>{SL2[t.status]}</span>
+          {t.due&&<span style={{fontSize:10,color:'var(--muted)',whiteSpace:'nowrap'}}>📅 {fmtD(t.due)}</span>}
+        </div>;})}
+        {tasks.length===0&&<div style={{textAlign:'center',padding:'20px',color:'var(--muted)'}}>🎉 Nenhuma tarefa atribuída</div>}
+      </div>
+      {/* Time logs */}
+      {(d.timeLogs||[]).filter(l=>l.userId===u.id||l.user===u.id).length>0&&<div className="card">
+        <div style={{fontSize:12,fontWeight:700,marginBottom:12}}>Meus Lançamentos de Horas</div>
+        {(d.timeLogs||[]).filter(l=>l.userId===u.id||l.user===u.id).map(log=>{const proj=d.projects.find(p=>p.id===log.projectId);return <div key={log.id} style={{display:'flex',gap:10,padding:'9px 0',borderBottom:'1px solid var(--border)',alignItems:'center'}}>
+          <div style={{flex:1,fontSize:12}}><div style={{fontWeight:500}}>{log.desc}</div>{proj&&<div style={{fontSize:10,color:'var(--muted)'}}>{proj.name}</div>}</div>
+          <span className="syne" style={{fontSize:16,fontWeight:800,color:'var(--accent)'}}>{log.hours}h</span>
+          <span style={{background:log.billable?'#22c55e1a':'var(--border)',color:log.billable?'#22c55e':'var(--muted)',borderRadius:99,padding:'2px 8px',fontSize:9,fontWeight:700}}>{log.billable?'Faturável':'Não fat.'}</span>
+          <span style={{fontSize:10,color:'var(--muted)'}}>{fmtD(log.date)}</span>
+        </div>;})}
+      </div>}
+    </div>
+  </div>;
+}
 function App(){
   const [page,setPage]=useState('dashboard');
   const [data,setData]=useState(INIT);
-  const views={dashboard:<Dashboard d={data}/>,projects:<Projects d={data} sd={setData}/>,tasks:<Tasks d={data} sd={setData}/>,clients:<Clients d={data} sd={setData}/>,leads:<Leads d={data} sd={setData}/>,campaigns:<Campaigns d={data}/>,reports:<Reports d={data}/>,finance:<Finance d={data} sd={setData}/>,calendar:<Calendar d={data}/>};
+  const views={dashboard:<Dashboard d={data}/>,projects:<Projects d={data} sd={setData}/>,tasks:<Tasks d={data} sd={setData}/>,clients:<Clients d={data} sd={setData}/>,leads:<Leads d={data} sd={setData}/>,proposals:<Proposals d={data} sd={setData}/>,campaigns:<Campaigns d={data}/>,reports:<Reports d={data}/>,finance:<Finance d={data} sd={setData}/>,calendar:<Calendar d={data}/>,team:<Team d={data}/>,profile:<Profile d={data}/>};
   return <div style={{display:'flex',height:'100vh',overflow:'hidden'}}>
     <div style={{width:210,background:'var(--sidebar)',borderRight:'1px solid var(--border)',display:'flex',flexDirection:'column',flexShrink:0}}>
       <div style={{padding:'18px 14px',borderBottom:'1px solid var(--border)'}}>
@@ -658,12 +932,13 @@ function App(){
         <div style={{fontSize:10,color:'var(--muted)',marginTop:2}}>Gestão Completa</div>
       </div>
       <nav style={{flex:1,padding:'10px 6px',overflowY:'auto'}}>
-        {NAV.map(n=><button key={n.id} onClick={()=>setPage(n.id)} style={{width:'100%',display:'flex',alignItems:'center',gap:9,padding:'9px 12px',borderRadius:8,border:'none',background:page===n.id?'var(--accent)':'transparent',color:page===n.id?'#fff':'var(--muted2)',fontSize:12,fontWeight:page===n.id?600:400,marginBottom:1,transition:'all .12s',textAlign:'left',cursor:'pointer'}}><span style={{fontSize:15}}>{n.i}</span>{n.l}</button>)}
+        {NAV.map(n=>{const unread=n.id==='dashboard'?(data.notifications||[]).filter(x=>!x.read).length:0;return <button key={n.id} onClick={()=>setPage(n.id)} style={{width:'100%',display:'flex',alignItems:'center',gap:9,padding:'9px 12px',borderRadius:8,border:'none',background:page===n.id?'var(--accent)':'transparent',color:page===n.id?'#fff':'var(--muted2)',fontSize:12,fontWeight:page===n.id?600:400,marginBottom:1,transition:'all .12s',textAlign:'left',cursor:'pointer',position:'relative'}}><span style={{fontSize:15}}>{n.i}</span>{n.l}{unread>0&&<span style={{marginLeft:'auto',background:'#ef4444',color:'#fff',fontSize:9,fontWeight:700,padding:'1px 5px',borderRadius:99,minWidth:16,textAlign:'center'}}>{unread}</span>}</button>;})}
       </nav>
-      <div style={{padding:10,borderTop:'1px solid var(--border)'}}>
-        <div style={{display:'flex',alignItems:'center',gap:9,padding:'7px 10px',borderRadius:8,background:'var(--card2)'}}>
-          <Av user={USERS[0]} size={28}/>
-          <div><div style={{fontSize:12,fontWeight:600}}>{USERS[0].name}</div><div style={{fontSize:9,color:'var(--muted)'}}>{USERS[0].role}</div></div>
+      <div style={{padding:10,borderTop:'1px solid var(--border)',cursor:'pointer'}} onClick={()=>setPage('profile')}>
+        <div style={{display:'flex',alignItems:'center',gap:9,padding:'7px 10px',borderRadius:8,background:'var(--card2)',transition:'background .15s'}} onMouseEnter={e=>e.currentTarget.style.background='#213052'} onMouseLeave={e=>e.currentTarget.style.background='var(--card2)'}>
+          <div style={{position:'relative',flexShrink:0}}><Av user={ME} size={30}/><div style={{position:'absolute',bottom:0,right:0,width:9,height:9,borderRadius:'50%',background:ME.online?'#22c55e':'#6b7ba8',border:'2px solid var(--card2)'}}/></div>
+          <div style={{flex:1,minWidth:0}}><div style={{fontSize:12,fontWeight:600,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{ME.name}</div><div style={{fontSize:9,color:'var(--muted)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{ME.role}</div></div>
+          <span style={{fontSize:12,color:'var(--muted)'}}>⚙️</span>
         </div>
       </div>
     </div>
